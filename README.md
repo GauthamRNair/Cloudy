@@ -7,7 +7,7 @@ Cloudy renders a sky full of volumetric clouds and saves it as a PNG you can use
 ```bash
 .\cloudy.exe
 ```
-This creates `cloudWallpaper.png` (960x540) in the same folder. Every run makes a different sky. A render takes about TODO seconds.
+This creates `cloudWallpaper.png` (960x540) in the same folder. Every run makes a different sky. A render takes about 2 min.
 
 Cloudy doesn't change your wallpaper by itself. To use the image as your wallpaper, right-click `cloudWallpaper.png` and choose "Set as desktop background".
 
@@ -39,5 +39,5 @@ g++ main.cpp perlin.cpp worley.cpp perlin-worley.cpp utils.cpp texture.cpp rayma
 ![Cloudy render](cloudWallpaper.png)
 
 # Credits
-- Andrew Schneider and Nathan Vos, "The Real-time Volumetric Cloudscapes of Horizon Zero Dawn" (SIGGRAPH 2015, Advances in Real-Time Rendering). The noise setup, coverage remap, and height-based erosion follow this talk.
+- Andrew Schneider and Nathan Vos, "The Real-time Volumetric Cloudscapes of Horizon Zero Dawn" (SIGGRAPH 2015, Advances in Real-Time Rendering). The noise setup, coverage remap, and height-based erosion follow this talk(or well I tried my best).
 - [stb_image_write](https://github.com/nothings/stb) by Sean Barrett, for writing the PNG.
