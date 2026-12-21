@@ -88,9 +88,9 @@ double Perlin::noise(double x, double y, double z) {
                                         dotGradient(X+1, Y+1, Z+1, x-1, y-1, z-1))));
 
     // Force the result to be between 0 and 1
-    if (finalVal < -1) finalVal = -1;
+    finalVal = (finalVal+1) / 2.0; // ~-1..1 -> ~0..1
+    if (finalVal < 0) finalVal = 0;
     if (finalVal > 1) finalVal = 1;
-    finalVal = (finalVal+1) / 2.0; // -1..1 -> 0..1
 
     return finalVal;
 }

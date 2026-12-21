@@ -14,7 +14,7 @@ const int MAX_PERLIN_N = 32;
 
 const double DETAIL_SCALE = 2.0;
 const double EROSION_STRENGTH = 0.35;
-const double COVERAGE = 0.2;
+const double COVERAGE = 0.3;
 const double LAYER_BOTTOM = 20;
 const double LAYER_TOP = 30;
 

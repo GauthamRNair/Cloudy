@@ -4,17 +4,15 @@
 
 #include "consts.h"
 #include "texture.h"
-#include "raymarcher.h"
 
 #include <iostream>
 #include <fstream>
 #include <vector>
-#include <cstdlib>
-#include <string>
 
 using namespace std;
 
 int main() {
+    // A textures
     vector<char> imgA1(A_SIZE * A_SIZE);
     vector<char> imgA2(A_SIZE * A_SIZE);
     vector<char> imgA3(A_SIZE * A_SIZE);
@@ -39,15 +37,16 @@ int main() {
             imgA4.at((y * A_SIZE) + x) = v4;
         }
     }
-    stbi_write_png("A1Preview.png", A_SIZE, A_SIZE, 1, imgA1.data(), A_SIZE);
+    stbi_write_png("Previews/A1Preview.png", A_SIZE, A_SIZE, 1, imgA1.data(), A_SIZE);
     cout << "A1Preview Saved." << endl;
-    stbi_write_png("A2Preview.png", A_SIZE, A_SIZE, 1, imgA2.data(), A_SIZE);
+    stbi_write_png("Previews/A2Preview.png", A_SIZE, A_SIZE, 1, imgA2.data(), A_SIZE);
     cout << "A2Preview Saved." << endl;
-    stbi_write_png("A3Preview.png", A_SIZE, A_SIZE, 1, imgA3.data(), A_SIZE);
+    stbi_write_png("Previews/A3Preview.png", A_SIZE, A_SIZE, 1, imgA3.data(), A_SIZE);
     cout << "A3Preview Saved." << endl;
-    stbi_write_png("A4Preview.png", A_SIZE, A_SIZE, 1, imgA4.data(), A_SIZE);
+    stbi_write_png("Previews/A4Preview.png", A_SIZE, A_SIZE, 1, imgA4.data(), A_SIZE);
     cout << "A4Preview Saved." << endl;
 
+    // B textures
     vector<char> imgB1(B_SIZE * B_SIZE);
     vector<char> imgB2(B_SIZE * B_SIZE);
     vector<char> imgB3(B_SIZE * B_SIZE);
@@ -69,12 +68,31 @@ int main() {
             imgB3.at((y * B_SIZE) + x) = v3;
         }
     }
-    stbi_write_png("B1Preview.png", B_SIZE, B_SIZE, 1, imgB1.data(), B_SIZE);
+    stbi_write_png("Previews/B1Preview.png", B_SIZE, B_SIZE, 1, imgB1.data(), B_SIZE);
     cout << "B1Preview Saved." << endl;
-    stbi_write_png("B2Preview.png", B_SIZE, B_SIZE, 1, imgB2.data(), B_SIZE);
+    stbi_write_png("Previews/B2Preview.png", B_SIZE, B_SIZE, 1, imgB2.data(), B_SIZE);
     cout << "B2Preview Saved." << endl;
-    stbi_write_png("B3Preview.png", B_SIZE, B_SIZE, 1, imgB3.data(), B_SIZE);
+    stbi_write_png("Previews/B3Preview.png", B_SIZE, B_SIZE, 1, imgB3.data(), B_SIZE);
     cout << "B3Preview Saved." << endl;
 
+    // Density preview
+    int previewSize = 256;
+    vector<char> imgDensity(previewSize * previewSize);
+
+    Texture D;
+    D.loadTextures();
+
+    for(int y = 0; y < previewSize; y++) {
+        for(int x = 0; x < previewSize; x++) {
+            int index = (y * previewSize) + x;
+            
+            double v = D.sample((double)x / previewSize / SHAPE_SCALE, (double)y / previewSize / SHAPE_SCALE, (LAYER_BOTTOM + LAYER_TOP) / 2.0, COVERAGE);
+
+            imgDensity.at(index) = (char)(255.0 * (v / COVERAGE));
+        }
+    }
+    stbi_write_png("Previews/DensityPreview.png", previewSize, previewSize, 1, imgDensity.data(), previewSize);
+    cout << "DensityPreview Saved." << endl;
+    
     return 0;
 }

@@ -121,6 +121,6 @@ double LayeredWorley::noise(double x, double y, double z) {
                             0.25*w2.noise(x, y, z) +
                             0.125*w3.noise(x, y, z);
 
-    return (1 - worleyFBmValue); // Just cus the clouds expect bright spots at centers(puffs)
+    return worleyFBmValue;
 }
 

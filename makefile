@@ -21,5 +21,5 @@ raymarcher.o: raymarcher.cpp consts.h
 
 .PHONY: preview
 
-preview: preview.cpp
-	g++ preview.cpp -o preview.exe
+preview: preview.cpp texture.o perlin-worley.o perlin.o worley.o utils.o
+	g++ preview.cpp texture.o perlin-worley.o perlin.o worley.o utils.o -o preview.exe

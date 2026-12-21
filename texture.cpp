@@ -13,7 +13,7 @@ Texture::Texture(int N) :
     fTextureA("ATex.bin"),
     fTextureB("BTex.bin"), 
     textureA1(N), textureA2(N), textureA3(N*2), textureA4(N*4), 
-    textureB1(N), textureB2(N*2), textureB3(N*4)
+    textureB1(N/2), textureB2(N), textureB3(N*2)
     {
 
     // Resize the vectors to be 0.0 for A_SIZE x A_SIZE x A_SIZE

@@ -26,7 +26,7 @@ int main() {
 
     vector<char> img(IMAGE_WIDTH * IMAGE_HEIGHT * 3); // 3 chars for each pixel cus 1 char = 1 byte = 1 color channel
     Texture t(8);
-    t.saveTextures();
+    // t.saveTextures();
     t.loadTextures();
     // LayeredWorley lw(8);
     RayMarcher rm(CAM_POS);
