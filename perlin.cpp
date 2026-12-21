@@ -2,6 +2,7 @@
 #include "utils.h"
 #include "consts.h"
 #include <cmath>
+#include <iostream>
 
 using namespace std;
 
@@ -51,6 +52,11 @@ Perlin::Perlin(int N) {
 }
 
 double Perlin::noise(double x, double y, double z) {
+    // multiply in here so it's easier for me to save textures
+    x *= N;
+    y *= N;
+    z *= N;
+
     int X = floor(x);
     int Y = floor(y);
     int Z = floor(z);
@@ -72,14 +78,21 @@ double Perlin::noise(double x, double y, double z) {
     double w = fade(z);
 
     // Final interpolation of all gradients
-    return lerp(w, lerp(v, lerp(u, dotGradient(X, Y, Z, x, y, z),
-                                   dotGradient(X+1, Y, Z, x-1, y, z)),
-                           lerp(u, dotGradient(X, Y+1, Z, x, y-1, z),
-                                   dotGradient(X+1, Y+1, Z, x-1, y-1, z))),
-                   lerp(v, lerp(u, dotGradient(X, Y, Z+1, x, y, z-1),
-                                   dotGradient(X+1, Y, Z+1, x-1, y, z-1)),
-                           lerp(u, dotGradient(X, Y+1, Z+1, x, y-1, z-1),
-                                   dotGradient(X+1, Y+1, Z+1, x-1, y-1, z-1))));
+    double finalVal = lerp(w, lerp(v, lerp(u, dotGradient(X, Y, Z, x, y, z),
+                                        dotGradient(X+1, Y, Z, x-1, y, z)),
+                                lerp(u, dotGradient(X, Y+1, Z, x, y-1, z),
+                                        dotGradient(X+1, Y+1, Z, x-1, y-1, z))),
+                        lerp(v, lerp(u, dotGradient(X, Y, Z+1, x, y, z-1),
+                                        dotGradient(X+1, Y, Z+1, x-1, y, z-1)),
+                                lerp(u, dotGradient(X, Y+1, Z+1, x, y-1, z-1),
+                                        dotGradient(X+1, Y+1, Z+1, x-1, y-1, z-1))));
+
+    // Force the result to be between 0 and 1
+    if (finalVal < -1) finalVal = -1;
+    if (finalVal > 1) finalVal = 1;
+    finalVal = (finalVal+1) / 2.0; // -1..1 -> 0..1
+
+    return finalVal;
 }
 
 double Perlin::fade(double t) {

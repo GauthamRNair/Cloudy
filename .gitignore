@@ -1,2 +1,2 @@
-stb_image_write.h
+stb_*.h
 *.o

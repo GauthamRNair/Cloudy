@@ -1,4 +1,5 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
+#define STB_IMAGE_IMPLEMENTATION
 #include "stb_image_write.h"
 
 #include "consts.h"
@@ -25,6 +26,8 @@ int main() {
 
     vector<char> img(IMAGE_WIDTH * IMAGE_HEIGHT * 3); // 3 chars for each pixel cus 1 char = 1 byte = 1 color channel
     Texture t(8);
+    // t.saveTextures();
+    t.loadTextures();
     // LayeredWorley lw(8);
     RayMarcher rm(CAM_POS);
 
@@ -59,14 +62,21 @@ int main() {
             double g = sky.y * T + cloud.y * (1-T);
             double b = sky.z * T + cloud.z * (1-T);
 
+            // double r = t.sample(static_cast<double>(x)/IMAGE_WIDTH, 1-(static_cast<double>(y)/IMAGE_HEIGHT), 0, 0);
+            // double g = t.sample(static_cast<double>(x)/IMAGE_WIDTH, 1-(static_cast<double>(y)/IMAGE_HEIGHT), 0, 0);
+            // double b = t.sample(static_cast<double>(x)/IMAGE_WIDTH, 1-(static_cast<double>(y)/IMAGE_HEIGHT), 0, 0);
+
             img.at(index + 0) = floatToByte(r);
             img.at(index + 1) = floatToByte(g);
             img.at(index + 2) = floatToByte(b); 
+
+            // cout << "Pixel" << x+y*IMAGE_WIDTH+1 << " completed at " << time(NULL) - startTime << "s!\n";
         }
-        if ((y+1) % 10 == 0) cout << "Row #" << y+1 << " completed at " << time(NULL) - startTime << "s!\n";
+        if ((y+1) % 10 == 0) 
+        cout << "Row #" << y+1 << " completed at " << time(NULL) - startTime << "s!\n";
     }
 
-    stbi_write_png("out8.png", IMAGE_WIDTH, IMAGE_HEIGHT, 3, img.data(), IMAGE_WIDTH * 3);
+    stbi_write_png("out9.png", IMAGE_WIDTH, IMAGE_HEIGHT, 3, img.data(), IMAGE_WIDTH * 3);
 
     // Auto set wallpaper and report error if it fails
     // if(!setWallpaper("out8.png")) {

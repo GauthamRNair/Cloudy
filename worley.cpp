@@ -40,6 +40,11 @@ Worley::Worley(int N) {
 }
 
 double Worley::noise(double x, double y, double z) {
+    // multiply in here so it's easier for me to save textures
+    x *= N;
+    y *= N;
+    z *= N;
+
     int X = floor(x);
     int Y = floor(y);
     int Z = floor(z);
@@ -71,7 +76,7 @@ double Worley::noise(double x, double y, double z) {
     if (smallestDist > 1) smallestDist = 1.0;
     if (smallestDist < 0) smallestDist = 0.0; // idk if this can even go below 0 but i feel safer
 
-    return smallestDist;
+    return 1-smallestDist;
 }
 
 double Worley::distToPoint(int X, int Y, int Z, double x, double y, double z) {
@@ -112,9 +117,9 @@ LayeredWorley::LayeredWorley(int N) :
 
 double LayeredWorley::noise(double x, double y, double z) {
     // ik how bad this looks but i js want it to work
-    double worleyFBmValue = 0.625*w1.noise(N * x, N * y, N * z) + 
-                            0.25*w2.noise((N*2) * x, (N*2) * y, (N*2) * z) +
-                            0.125*w3.noise((N*4) * x, (N*4) * y, (N*4) * z);
+    double worleyFBmValue = 0.625*w1.noise(x, y, z) + 
+                            0.25*w2.noise(x, y, z) +
+                            0.125*w3.noise(x, y, z);
 
     return (1 - worleyFBmValue); // Just cus the clouds expect bright spots at centers(puffs)
 }
