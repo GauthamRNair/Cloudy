@@ -22,7 +22,7 @@ char floatToByte(double color);
 bool setWallpaper(const string& file);
 
 int main() {
-    srand(0);
+    srand(time(NULL));
 
     vector<char> img(IMAGE_WIDTH * IMAGE_HEIGHT * 3); // 3 chars for each pixel cus 1 char = 1 byte = 1 color channel
     Texture t(8);
