@@ -33,7 +33,16 @@ Texture::Texture(int N, string fTextureA, string fTextureB) :
         fTextureA(fTextureA),
         fTextureB(fTextureB)
 {
-            
+    // Resize the vectors to be 0.0 for A_SIZE x A_SIZE x A_SIZE
+    vecA1.resize(A_SIZE, vector<vector<double>>(A_SIZE, vector<double>(A_SIZE, 0.0)));
+    vecA2.resize(A_SIZE, vector<vector<double>>(A_SIZE, vector<double>(A_SIZE, 0.0)));
+    vecA3.resize(A_SIZE, vector<vector<double>>(A_SIZE, vector<double>(A_SIZE, 0.0)));
+    vecA4.resize(A_SIZE, vector<vector<double>>(A_SIZE, vector<double>(A_SIZE, 0.0)));
+
+    // Resize the vectors to be 0.0 for B_SIZE x B_SIZE x B_SIZE
+    vecB1.resize(B_SIZE, vector<vector<double>>(B_SIZE, vector<double>(B_SIZE, 0.0)));
+    vecB2.resize(B_SIZE, vector<vector<double>>(B_SIZE, vector<double>(B_SIZE, 0.0)));
+    vecB3.resize(B_SIZE, vector<vector<double>>(B_SIZE, vector<double>(B_SIZE, 0.0)));            
 }
 
 // Samples the cloud density at x, y, z

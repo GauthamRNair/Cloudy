@@ -35,6 +35,12 @@ g++ main.cpp perlin.cpp worley.cpp perlin-worley.cpp utils.cpp texture.cpp rayma
 3. **Ray marching.** For each pixel, a ray goes from the camera through the cloud layer in steps, adding up density along the way.
 4. **Shading.** Beer-Lambert transmittance turns the total density into how much light gets through. That value blends the pixel between sky blue and white.
 
+# TODO
+ - Turn into a windows application so you can preview the image and set it as wallpaper from the app
+ - Add curl noise
+ - Clean up density code and add actual height gradients
+ - Add a light source to raymarch to in the clouds
+
 # Preview
 ![Cloudy render](cloudWallpaper.png)
 
