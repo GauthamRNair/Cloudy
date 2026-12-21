@@ -18,3 +18,8 @@ texture.o: texture.cpp consts.h
 
 raymarcher.o: raymarcher.cpp consts.h
 	g++ -c raymarcher.cpp
+
+.PHONY: preview
+
+preview: preview.cpp
+	g++ preview.cpp -o preview.exe

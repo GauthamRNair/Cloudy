@@ -44,15 +44,13 @@ double PerlinWorley::noise(double x, double y, double z) {
     // ik how bad this looks but i js want it to work
     double worleyFBmValue = lw.noise(x, y, z);
 
-    double perlinFBmValue = 0.5078125*p1.noise(N * x, N * y, N * z) +
-                            0.25*p2.noise((N*2) * x, (N*2) * y, (N*2) * z) +
-                            0.125*p3.noise((N*4) * x, (N*4) * y, (N*4) * z) +
-                            0.0625*p4.noise((N*8) * x, (N*8) * y, (N*8) * z) +
-                            0.03125*p5.noise((N*16) * x, (N*16) * y, (N*16) * z) +
-                            0.015625*p6.noise((N*32) * x, (N*32) * y, (N*32) * z) +
-                            0.0078125*p7.noise((N*64) * x, (N*64) * y, (N*64) * z);
-
-    perlinFBmValue = (perlinFBmValue + 1.0) * 0.5;
+    double perlinFBmValue = 0.5078125*p1.noise(x, y, z) +
+                            0.25*p2.noise(x, y, z) +
+                            0.125*p3.noise(x, y, z) +
+                            0.0625*p4.noise(x, y, z) +
+                            0.03125*p5.noise(x, y, z) +
+                            0.015625*p6.noise(x, y, z) +
+                            0.0078125*p7.noise(x, y, z);
 
     return remap(perlinFBmValue, 0, 1, worleyFBmValue, 1);
 }
