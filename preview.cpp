@@ -12,6 +12,12 @@
 using namespace std;
 
 int main() {
+    srand(0);
+
+    Texture T;
+    T.saveTextures();
+    T.loadTextures();
+
     // A textures
     vector<char> imgA1(A_SIZE * A_SIZE);
     vector<char> imgA2(A_SIZE * A_SIZE);
@@ -79,14 +85,11 @@ int main() {
     int previewSize = 256;
     vector<char> imgDensity(previewSize * previewSize);
 
-    Texture D;
-    D.loadTextures();
-
     for(int y = 0; y < previewSize; y++) {
         for(int x = 0; x < previewSize; x++) {
             int index = (y * previewSize) + x;
             
-            double v = D.sample((double)x / previewSize / SHAPE_SCALE, (double)y / previewSize / SHAPE_SCALE, (LAYER_BOTTOM + LAYER_TOP) / 2.0, COVERAGE);
+            double v = T.sample((double)x / previewSize / SHAPE_SCALE, (double)y / previewSize / SHAPE_SCALE, (LAYER_BOTTOM + LAYER_TOP) / 2.0, COVERAGE);
 
             imgDensity.at(index) = (char)(255.0 * (v / COVERAGE));
         }

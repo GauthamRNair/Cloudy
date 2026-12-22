@@ -52,5 +52,10 @@ double PerlinWorley::noise(double x, double y, double z) {
                             0.015625*p6.noise(x, y, z) +
                             0.0078125*p7.noise(x, y, z);
 
+    perlinFBmValue = remap(perlinFBmValue, -0.25, 1, 0, 1); // -0.25 is an arbitrary value instead of -1 cus I wanna make the noise darker
+    if (perlinFBmValue > 1) perlinFBmValue = 1;
+    if (perlinFBmValue < 0) perlinFBmValue = 0;
+
     return remap(perlinFBmValue, 0, 1, worleyFBmValue, 1);
+    // return perlinFBmValue;
 }

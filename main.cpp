@@ -61,7 +61,7 @@ int main() {
             double opticalDepth = rm.march(pixelDir, t);
             double T = exp(-SIGMA * opticalDepth);
 
-            vec3 sky = {0.35, 0.55, 0.90};
+            vec3 sky = {0.45, 0.65, 0.90};
             vec3 cloud = {1.0, 1.0, 1.0};
 
             double r = sky.x * T + cloud.x * (1-T);
