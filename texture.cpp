@@ -46,8 +46,8 @@ Texture::Texture(int N, string fTextureA, string fTextureB) :
 }
 
 // Samples the cloud density at x, y, z
-double Texture::sample(double x, double y, double z, double coverage) {
-    if(coverage <= 0.0) return 0; // Edge case to avoid any divide by zeroes js in case 
+double Texture::sample(double x, double y, double z) {
+    if(COVERAGE <= 0.0) return 0; // Edge case to avoid any divide by zeroes js in case 
     if((z < LAYER_BOTTOM) || (z > LAYER_TOP)) return 0; // No clouds outside the cloud layer's range
 
     // Scale the 3d world pos to noise scale pos
@@ -63,9 +63,9 @@ double Texture::sample(double x, double y, double z, double coverage) {
     double baseValue = sampleTexture(vecA1, sx, sy, sz) + (1 - newFBm); // Add the fBm in a weird way
     baseValue /= (2 - newFBm); // Scale it back down to 0-1
     // cout << "HELLO1" << endl;
-    baseValue = (baseValue - (1 - coverage)) / (1 - (1 - coverage)); // Everything from (1 - coverage) to 1 will be mapped to 0 to 1 (higher coverage means more clouds)
+    baseValue = (baseValue - (1 - COVERAGE)) / (1 - (1 - COVERAGE)); // Everything from (1 - coverage) to 1 will be mapped to 0 to 1 (higher coverage means more clouds)
     if (baseValue < 0) baseValue = 0; // clamp the negatives
-    baseValue *= coverage; // For the leftover stuff, scale it to match the density of the coverage
+    baseValue *= COVERAGE; // For the leftover stuff, scale it to match the density of the coverage
 
     if(baseValue <= 0.0) return 0.0;
 
@@ -82,8 +82,6 @@ double Texture::sample(double x, double y, double z, double coverage) {
     double detailFBm = (0.625 * sampleTexture(vecB1, detailX, detailY, detailZ)) + 
                         (0.25 * sampleTexture(vecB2, detailX, detailY, detailZ)) + 
                         (0.125 * sampleTexture(vecB3, detailX, detailY, detailZ));
-
-    // detailFBm = 0;
 
     // I'll map the z to 0-1 from between LAYER_BOTTOM and LAYER_TOP
     double h = (z - LAYER_BOTTOM) / (LAYER_TOP - LAYER_BOTTOM);

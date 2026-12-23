@@ -1,6 +1,5 @@
 #include "raymarcher.h"
 #include "consts.h"
-#include "utils.h"
 
 #include <cstdlib>
 
@@ -40,7 +39,7 @@ double RayMarcher::march(vec3 forward, Texture& density) {
         if(currentPos.z > LAYER_TOP) return opticalDepth;
         if(SIGMA * opticalDepth > 5.0) return opticalDepth; // everything behind is so marginal
 
-        opticalDepth += density.sample(currentPos.x, currentPos.y, currentPos.z, COVERAGE) * STEP_SIZE; // density x distance = volume idk
+        opticalDepth += density.sample(currentPos.x, currentPos.y, currentPos.z) * STEP_SIZE; // density x distance = volume idk
     }
 
     return opticalDepth;

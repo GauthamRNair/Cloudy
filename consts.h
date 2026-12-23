@@ -8,15 +8,7 @@
 const int IMAGE_WIDTH = 480;
 const int IMAGE_HEIGHT = 270;
 
-const double SHAPE_SCALE = 0.01; // Scale factor between the cloud texture and the real 3d world
-
 const int MAX_PERLIN_N = 32;
-
-const double DETAIL_SCALE = 2.0;
-const double EROSION_STRENGTH = 0.35;
-const double COVERAGE = 0.5;
-const double LAYER_BOTTOM = 20;
-const double LAYER_TOP = 50;
 
 // Sizes from the Siggraph15 presentation
 const int A_SIZE = 128;

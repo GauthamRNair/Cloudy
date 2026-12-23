@@ -14,7 +14,7 @@ class Texture {
         Texture(int N);
         Texture(int N, string fTextureA, string fTextureB);
 
-        double sample(double x, double y, double z, double coverage);
+        double sample(double x, double y, double z);
 
         void saveTextures();
         void loadTextures();

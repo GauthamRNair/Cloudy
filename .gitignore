@@ -1,3 +1,4 @@
 stb_*.h
 *.o
-*.bin
+ATex.bin
+BTex.bin

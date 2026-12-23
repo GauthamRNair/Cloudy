@@ -5,6 +5,7 @@
 #include "consts.h"
 #include "texture.h"
 #include "raymarcher.h"
+#include "utils.h"
 
 #include <iostream>
 #include <vector>
@@ -19,17 +20,39 @@ using namespace std;
 char floatToByte(double color);
 bool setWallpaper(const string& file);
 
-int main() {
+int main(int argc, char* argv[]) {
     srand(time(NULL));
+
+    loadSettings();
+
+    // Read the file arguments
+    bool regenFiles = false;
+    string outFile = "cloudWallpaper.png";
+
+    for(int i = 1; i < argc; i++) {
+        string arg = argv[i];
+
+        if (arg == "--regen" || arg == "-r") {
+            regenFiles = true;
+        } else if ((arg == "--out" || arg == "-o") && (i+1 < argc)) {
+            outFile = argv[++i];
+        } else {
+            cerr << "Unknown argument: " << arg << endl;
+        }
+    }
 
     vector<char> img(IMAGE_WIDTH * IMAGE_HEIGHT * 3); // 3 chars for each pixel cus 1 char = 1 byte = 1 color channel
     
     filesystem::path APath = "ATex.bin";
     filesystem::path BPath = "BTex.bin";
+
+    if (!filesystem::exists(APath) || !filesystem::exists(BPath)) {
+        regenFiles = true;
+    }
     
     // Save the files if they don't exist
     Texture t;
-    if (!filesystem::exists(APath) || !filesystem::exists(BPath)) {
+    if (regenFiles) {
         t = Texture(8);
         t.saveTextures();
     } else {
@@ -73,10 +96,12 @@ int main() {
             img.at(index + 2) = floatToByte(b); 
         }
         if ((y+1) % 10 == 0) 
-        cout << "Row #" << y+1 << " completed at " << time(NULL) - startTime << "s!\n";
+        cout << "Row #" << y+1 << " completed at " << time(NULL) - startTime << "s!" << endl;
     }
 
-    stbi_write_png("TestPhotos/out10.png", IMAGE_WIDTH, IMAGE_HEIGHT, 3, img.data(), IMAGE_WIDTH * 3);
+    string filePath = (string)("TestPhotos/") + outFile;
+
+    stbi_write_png(filePath.c_str(), IMAGE_WIDTH, IMAGE_HEIGHT, 3, img.data(), IMAGE_WIDTH * 3);
 
     return 0;
 }
