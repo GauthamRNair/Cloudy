@@ -9,7 +9,6 @@
 
 #include <iostream>
 #include <vector>
-#include <cmath>
 #include <cstdlib>
 #include <ctime>
 #include <string>
@@ -23,7 +22,10 @@ bool setWallpaper(const string& file);
 int main(int argc, char* argv[]) {
     srand(time(NULL));
 
-    loadSettings();
+    if (!loadSettings()) {
+        cout << "Loading the settings failed! :/" << endl;
+        return 1;
+    }
 
     // Read the file arguments
     bool regenFiles = false;
@@ -43,6 +45,7 @@ int main(int argc, char* argv[]) {
 
     vector<char> img(IMAGE_WIDTH * IMAGE_HEIGHT * 3); // 3 chars for each pixel cus 1 char = 1 byte = 1 color channel
     
+    // The binary paths
     filesystem::path APath = "ATex.bin";
     filesystem::path BPath = "BTex.bin";
 
@@ -58,11 +61,9 @@ int main(int argc, char* argv[]) {
     } else {
         t = Texture(8, "ATex.bin", "BTex.bin");
     }
-
     t.loadTextures();
     
     RayMarcher rm(CAM_POS);
-
     int startTime = time(NULL);
 
     #pragma omp parallel for schedule(dynamic) // use cores parallelly
@@ -81,15 +82,17 @@ int main(int argc, char* argv[]) {
             pixelDir.y += camRight.y * u + camUp.y * v;
             pixelDir.z += camRight.z * u + camUp.z * v;
 
-            double opticalDepth = rm.march(pixelDir, t);
-            double T = exp(-SIGMA * opticalDepth);
+            double T = rm.march(pixelDir, t);
+            // cout << T << " ";
+            // double T = exp(-SIGMA * opticalDepth); // The "thicker" the clouds the less light can go thru
 
             vec3 sky = {0.45, 0.65, 0.90};
             vec3 cloud = {1.0, 1.0, 1.0};
+            // vec3 shade = {0.2, 0.2, 0.2};
 
-            double r = sky.x * T + cloud.x * (1-T);
-            double g = sky.y * T + cloud.y * (1-T);
-            double b = sky.z * T + cloud.z * (1-T);
+            double r = sky.x * (1-T) + cloud.x * T; // lerp
+            double g = sky.y * (1-T) + cloud.y * T;
+            double b = sky.z * (1-T) + cloud.z * T;
 
             img.at(index + 0) = floatToByte(r);
             img.at(index + 1) = floatToByte(g);
@@ -99,7 +102,7 @@ int main(int argc, char* argv[]) {
         cout << "Row #" << y+1 << " completed at " << time(NULL) - startTime << "s!" << endl;
     }
 
-    string filePath = (string)("TestPhotos/") + outFile;
+    string filePath = (string)("") + outFile;
 
     stbi_write_png(filePath.c_str(), IMAGE_WIDTH, IMAGE_HEIGHT, 3, img.data(), IMAGE_WIDTH * 3);
 

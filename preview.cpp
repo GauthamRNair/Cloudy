@@ -89,7 +89,7 @@ int main() {
         for(int x = 0; x < previewSize; x++) {
             int index = (y * previewSize) + x;
             
-            double v = T.sample((double)x / previewSize / SHAPE_SCALE, (double)y / previewSize / SHAPE_SCALE, (LAYER_BOTTOM + LAYER_TOP) / 2.0, COVERAGE);
+            double v = T.sample((double)x / previewSize / SHAPE_SCALE, (double)y / previewSize / SHAPE_SCALE, (LAYER_BOTTOM + LAYER_TOP) / 2.0);
 
             imgDensity.at(index) = (char)(255.0 * (v / COVERAGE));
         }

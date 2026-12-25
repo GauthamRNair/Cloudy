@@ -47,3 +47,4 @@ g++ main.cpp perlin.cpp worley.cpp perlin-worley.cpp utils.cpp texture.cpp rayma
 # Credits
 - Andrew Schneider and Nathan Vos, "The Real-time Volumetric Cloudscapes of Horizon Zero Dawn" (SIGGRAPH 2015, Advances in Real-Time Rendering). The noise setup, coverage remap, and height-based erosion follow this talk(or well I tried my best).
 - [stb_image_write](https://github.com/nothings/stb) by Sean Barrett, for writing the PNG.
+- Got a fair amount of insight from Sebastian Lague's vid: [Here](https://www.youtube.com/watch?v=4QOcCGI6xOU)
